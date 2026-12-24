@@ -1,0 +1,19 @@
+# dependencies / runtime
+node_modules/
+__pycache__/
+*.pyc
+.pyd
+
+# local secrets / signing keys
+keys/
+*.pem
+*.key
+.env
+.env.*
+credentials/
+vault.json
+
+# build scratch
+build/
+*.log
+*.tmp
