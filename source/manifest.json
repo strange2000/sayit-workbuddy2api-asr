@@ -1,0 +1,47 @@
+{
+  "apiVersion": 5,
+  "id": "workbuddy-asr",
+  "name": "WorkBuddy2API 听写",
+  "version": "0.1.0",
+  "description": "通过本机 WorkBuddy2API 的 OpenAI 兼容语音识别接口转写说话内容。音频在插件内按段缓冲并封装为 WAV，不声明中间结果、时间戳或热词。",
+  "provider": {
+    "id": "workbuddy-asr",
+    "displayName": "WorkBuddy2API 语音识别",
+    "authKind": "api-key",
+    "capabilities": ["asr"],
+    "config": {},
+    "configFields": [
+      {"key": "apiKey", "label": "WorkBuddy2API API Key", "fieldType": "password", "secret": true}
+    ],
+    "actions": []
+  },
+  "source": {"namespace": "workbuddy-asr"},
+  "capabilities": [
+    {
+      "moduleId": "workbuddy-asr.speech-recognition.workbuddy-live",
+      "kind": "speech-recognition",
+      "providerIds": ["workbuddy-asr"],
+      "modelId": "workbuddy-live",
+      "operations": ["speech-recognition"],
+      "features": ["streaming"],
+      "tags": [],
+      "executionModes": ["realtime"]
+    }
+  ],
+  "models": [
+    {
+      "id": "workbuddy-live",
+      "label": "WorkBuddy2API 听写",
+      "providerId": "workbuddy-asr",
+      "capabilityId": "workbuddy-asr.speech-recognition.workbuddy-live",
+      "isDefaultRealtime": false,
+      "isDefaultFile": false
+    }
+  ],
+  "runtime": {
+    "kind": "javascript",
+    "entrypoint": "connector/index.js",
+    "hostApiVersion": 1,
+    "permissions": ["localNetwork"]
+  }
+}
